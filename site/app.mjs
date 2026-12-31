@@ -426,7 +426,16 @@ function bind() {
     renderSource();
   };
 }
-async function load() {
+function resumeAfterRetry(retry) {
+  if (document.activeElement !== retry) return;
+  const title = document.querySelector('h1');
+  title.tabIndex = -1;
+  title.focus();
+}
+async function load(retrying = false) {
+  const retry = $("retry");
+  if (retry.getAttribute("aria-disabled") === "true") return;
+  if (retrying) retry.setAttribute("aria-disabled", "true");
   try {
     $("status").textContent = "Verifying the complete saved study…";
     data = await checkedJSON("data.json", DATA_HASH);
@@ -438,15 +447,17 @@ async function load() {
     bind();
     charts();
     render();
+    resumeAfterRetry(retry);
+    retry.hidden = true;
   } catch (e) {
     $("workbench").hidden = true;
-    $("status").textContent = e.message + " ";
-    const b = document.createElement("button");
-    b.textContent = "Retry study";
-    b.onclick = load;
-    $("status").append(b);
+    $("status").textContent = e.message + " Try again.";
+    retry.hidden = false;
+  } finally {
+    retry.removeAttribute("aria-disabled");
   }
 }
+$("retry").onclick = () => load(true);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
 });
