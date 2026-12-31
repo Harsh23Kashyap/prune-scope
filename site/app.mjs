@@ -457,7 +457,7 @@ async function load(retrying = false) {
     retry.removeAttribute("aria-disabled");
     const initialLoad = document.documentElement.hasAttribute("data-evidence-loading");
     document.documentElement.removeAttribute("data-evidence-loading");
-    if (initialLoad && location.hash === "#lab" && !$("#workbench").hidden) {
+    if (initialLoad && location.hash === "#lab" && !$("workbench").hidden) {
       document.getElementById(location.hash.slice(1)).scrollIntoView({ behavior: "instant" });
     }
   }
