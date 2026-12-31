@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-evidence-loading>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -337,7 +337,13 @@
         }
       }
     </style>
-  </head>
+  <style>
+
+@media (scripting: enabled) {
+  [data-evidence-loading] :is(#ui-content > details, body > footer) { display: none; }
+}
+</style>
+</head>
   <body>
     <a class="skip" href="#lab">Skip to the rewrite inspector</a>
     <header>
@@ -605,7 +611,7 @@
       </details>
     </main>
     <footer>Prune Scope / Harsh Kashyap</footer>
-    <script type="module" src="app.mjs?v=6a2d6573b796"></script>
+    <script type="module" src="app.mjs?v=2fe17be048f5" onerror="document.documentElement.removeAttribute('data-evidence-loading')"></script>
     <div
       id="ui-edit-bar"
       style="
